@@ -156,9 +156,9 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - **Swap example files with Person A now**
 
 ### B4. Full testing
-- [ ] Write cocotb tests with at least 1000 random commands, compared with a simple Python model
+- [x] Write cocotb tests with at least 1000 random commands, compared with a simple Python model
 - [ ] Look at the signals in GTKWave and save one picture for the README
-- [ ] Run Yosys to check the design can become real logic gates, with no accidental latches
+- [x] Run Yosys to check the design can become real logic gates, with no accidental latches
 - **Done when:** GitHub Actions runs all of this and passes
 
 ### B5. Python bridge

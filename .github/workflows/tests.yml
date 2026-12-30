@@ -22,7 +22,7 @@ jobs:
       - name: Install tools from Ubuntu
         run: |
           sudo apt-get update
-          sudo apt-get install -y git help2man perl make autoconf g++ flex bison ccache libfl2 libfl-dev zlib1g-dev
+          sudo apt-get install -y git help2man perl make autoconf g++ flex bison ccache libfl2 libfl-dev zlib1g-dev yosys
 
       # Building Verilator is slow, so the finished build is saved and reused.
       - name: Look for a saved Verilator build

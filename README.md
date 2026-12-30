@@ -56,6 +56,19 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## See the signals
+
+This records a short run of the controller and opens it in GTKWave:
+
+```
+python tests/record_waves.py
+gtkwave waves/controller.vcd waves/controller.gtkw
+```
+
+![GTKWave showing the controller changing from receive to transmit and back](waves/controller.png)
+
+The numbers are hexadecimal, with one bit per module: `0009` means modules 0 and 3 are on. When `tx_mode` changes, `lna_on` and `pa_on` are both `0000` for 200 ns before the other side turns on. Near the end, module 3 gets too hot and switches off, so `0009` becomes `0001`. This is a simulation, not a measurement.
+
 ## Run the app
 
 This works once phase B7 is finished. Use two terminals.

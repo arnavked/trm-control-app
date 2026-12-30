@@ -1,0 +1,16 @@
+[timestart] 3100000
+[size] 1400 420
+[pos] -1 -1
+*-17.910000 3240000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 0
+[signals_width] 200
+[sst_expanded] 0
+@28
+trm_controller.clk
+trm_controller.load
+trm_controller.tx_mode
+@22
+trm_controller.enable[15:0]
+trm_controller.pa_on[15:0]
+trm_controller.lna_on[15:0]
+trm_controller.overheated[15:0]
