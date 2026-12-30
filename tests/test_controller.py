@@ -19,7 +19,7 @@ def test_controller(tmp_path):
     )
     results = runner.test(
         hdl_toplevel="trm_controller",
-        test_module="cocotb_controller",
+        test_module=["cocotb_controller", "cocotb_switching"],
         build_dir=tmp_path,
         test_dir=tmp_path,
     )

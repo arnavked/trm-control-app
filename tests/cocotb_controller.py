@@ -31,6 +31,7 @@ async def start(dut):
     """Start the clock and reset the controller."""
     dut.rst.value = 1
     dut.load.value = 0
+    dut.tx_mode.value = 0
     dut.spi_sclk.value = 0
     dut.spi_cs_n.value = 1
     dut.spi_mosi.value = 0

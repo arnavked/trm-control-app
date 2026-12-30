@@ -142,8 +142,8 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - **Done when:** all 16 modules hold the correct values, and nothing changes before `load`
 
 ### B2. Safe switching
-- [ ] Build the sequence: transmit → everything off → receive → everything off → transmit
-- [ ] Keep everything off for 10 clock cycles between modes. At our 50 MHz clock that is 200 ns.
+- [x] Build the sequence: transmit → everything off → receive → everything off → transmit
+- [x] Keep everything off for 10 clock cycles between modes. At our 50 MHz clock that is 200 ns.
 - **Most important rule of the project:** the PA and LNA must never be on together, because the strong outgoing signal could destroy the LNA.
 - **Done when:** a test that checks every clock cycle proves this, including mode changes at random times and a reset in the middle
 

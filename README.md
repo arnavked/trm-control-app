@@ -12,7 +12,7 @@ This is one half of a two-person project. The other half, `trm-engine`, contains
 |---|---|---|
 | B0 | Setup | ☑ |
 | B1 | Basic Verilog controller | ☑ |
-| B2 | Safe transmit/receive switching | ☐ |
+| B2 | Safe transmit/receive switching | ☑ |
 | B3 | Protection | ☐ |
 | B4 | Full testing | ☐ |
 | B5 | Python bridge | ☐ |
