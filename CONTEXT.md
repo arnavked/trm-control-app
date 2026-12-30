@@ -127,7 +127,7 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - [x] Create the repo, folders, licence and `pyproject.toml`
 - [x] Write `contract.py`: the constants and input checks from `CONTRACT.md`
 - [x] Install Verilator, cocotb, GTKWave and Yosys. Check cocotb's documentation for the Verilator version it needs, because the one in Ubuntu's package list can be too old.
-- [ ] Add GitHub Actions to run the tests on every push
+- [x] Add GitHub Actions to run the tests on every push
 - **Done when:** good input passes, bad input raises `ValueError`, one tiny cocotb test runs, and Actions is green
 
 ### B1. Basic controller
