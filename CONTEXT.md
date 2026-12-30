@@ -131,13 +131,13 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - **Done when:** good input passes, bad input raises `ValueError`, one tiny cocotb test runs, and Actions is green
 
 ### B1. Basic controller
-- [ ] Receive one 16-bit SPI message per module (SPI mode 0, highest bit first):
+- [x] Receive one 16-bit SPI message per module (SPI mode 0, highest bit first):
 
 | Bits | 15 to 12 | 11 to 6 | 5 to 1 | 0 |
 |---|---|---|---|---|
 | Meaning | module ID | phase code | attenuator code | enable |
 
-- [ ] Hold new values in waiting registers, then update all 16 modules together on a `load` signal
+- [x] Hold new values in waiting registers, then update all 16 modules together on a `load` signal
 - **Example:** module 3, phase 48, attenuator 0, enabled = `0x3C01`
 - **Done when:** all 16 modules hold the correct values, and nothing changes before `load`
 
