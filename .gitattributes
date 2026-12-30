@@ -1,0 +1,2 @@
+# Use Linux line endings everywhere, because the tools run in Ubuntu.
+* text=auto eol=lf

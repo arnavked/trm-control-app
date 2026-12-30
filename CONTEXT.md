@@ -157,15 +157,15 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 
 ### B4. Full testing
 - [x] Write cocotb tests with at least 1000 random commands, compared with a simple Python model
-- [ ] Look at the signals in GTKWave and save one picture for the README
+- [x] Look at the signals in GTKWave and save one picture for the README
 - [x] Run Yosys to check the design can become real logic gates, with no accidental latches
 - **Done when:** GitHub Actions runs all of this and passes
 
 ### B5. Python bridge
-- [ ] Write a small C++ program around the Verilator model. It resets the controller, sends 16 real SPI messages, sets temperatures and mode, and prints the final state.
-- [ ] Write `apply()` in Python to run that program
-- [ ] Round temperatures **down** to whole °C, so 84.9 stays on and 85.0 switches off
-- [ ] Give a clear error if the program is not built or fails
+- [x] Write a small C++ program around the Verilator model. It resets the controller, sends 16 real SPI messages, sets temperatures and mode, and prints the final state.
+- [x] Write `apply()` in Python to run that program
+- [x] Round temperatures **down** to whole °C, so 84.9 stays on and 85.0 switches off
+- [x] Give a clear error if the program is not built or fails
 - **Done when:** B's `apply()` check values in contract section 5 pass, using the real Verilog
 
 ### B6. Backend

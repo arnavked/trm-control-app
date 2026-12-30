@@ -14,8 +14,8 @@ This is one half of a two-person project. The other half, `trm-engine`, contains
 | B1 | Basic Verilog controller | ☑ |
 | B2 | Safe transmit/receive switching | ☑ |
 | B3 | Protection | ☑ |
-| B4 | Full testing | ☐ |
-| B5 | Python bridge | ☐ |
+| B4 | Full testing | ☑ |
+| B5 | Python bridge | ☑ |
 | B6 | Backend | ☐ |
 | B7 | Dashboard and release | ☐ |
 
@@ -53,8 +53,11 @@ Close Ubuntu and open it again, then check that `verilator --version` says 5.054
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
+make -C sim
 pytest
 ```
+
+`make -C sim` turns the Verilog into the program that `apply()` runs. Run it again whenever you change a file in `rtl/`.
 
 ## See the signals
 
