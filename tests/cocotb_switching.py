@@ -9,7 +9,16 @@ import random
 import cocotb
 from cocotb.triggers import FallingEdge
 
-from cocotb_controller import ALL_DIFFERENT, make_message, pulse_load, send, start, wait_cycles
+from cocotb_controller import (
+    ALL_DIFFERENT,
+    NORMAL_TEMP_C,
+    make_message,
+    pulse_load,
+    send,
+    set_temps,
+    start,
+    wait_cycles,
+)
 
 OFF_CYCLES = 10
 ENABLED = sum(enable << n for n, (_, _, enable) in enumerate(ALL_DIFFERENT))
@@ -140,7 +149,7 @@ async def reset_turns_running_amplifiers_off(dut):
 
 @cocotb.test()
 async def random_mode_changes_and_resets_are_safe(dut):
-    """20000 cycles of random mode changes, new settings and resets."""
+    """20000 cycles of random mode changes, new settings, hot modules and resets."""
     gaps = await start_checked(dut)
     rng = random.Random(1)  # a fixed seed, so every run is the same
 
@@ -155,4 +164,8 @@ async def random_mode_changes_and_resets_are_safe(dut):
         if rng.random() < 0.05:
             dut.tx_mode.value = rng.randrange(2)
         dut.rst.value = int(rng.random() < 0.002)
+        temps_c = [NORMAL_TEMP_C] * 16
+        if rng.random() < 0.005:
+            temps_c[rng.randrange(16)] = 90
+        set_temps(dut, temps_c)
     assert len(gaps) > 100, "the test did not switch often enough to prove anything"

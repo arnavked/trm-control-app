@@ -6,6 +6,7 @@ from cocotb.triggers import FallingEdge, Timer
 
 CLOCK_NS = 20  # 50 MHz
 OFF = (0, 0, 0)
+NORMAL_TEMP_C = 45
 
 # A different (phase, attenuator, enable) for every module, so that a mix-up
 # between modules or between fields cannot go unnoticed.
@@ -27,11 +28,17 @@ def read_outputs(dut):
     ]
 
 
+def set_temps(dut, temps_c):
+    """Set the temperature of all 16 modules, given in ID order."""
+    dut.temp_c.value = sum(temp << (8 * n) for n, temp in enumerate(temps_c))
+
+
 async def start(dut):
     """Start the clock and reset the controller."""
     dut.rst.value = 1
     dut.load.value = 0
     dut.tx_mode.value = 0
+    set_temps(dut, [NORMAL_TEMP_C] * 16)
     dut.spi_sclk.value = 0
     dut.spi_cs_n.value = 1
     dut.spi_mosi.value = 0
@@ -41,15 +48,22 @@ async def start(dut):
     await wait_cycles(dut, 1)
 
 
+async def reset(dut):
+    """Reset for one clock cycle. The clock must already be running."""
+    dut.rst.value = 1
+    await wait_cycles(dut, 1)
+    dut.rst.value = 0
+
+
 async def wait_cycles(dut, count):
     # We work on the falling edge, because the controller changes on the rising one.
     for _ in range(count):
         await FallingEdge(dut.clk)
 
 
-async def send_bits(dut, message, half_ns):
-    """Send 16 bits in SPI mode 0. The data changes while sclk is low."""
-    for bit in range(15, -1, -1):
+async def send_bits(dut, message, half_ns, bits=16):
+    """Send bits in SPI mode 0. The data changes while sclk is low."""
+    for bit in range(bits - 1, -1, -1):
         dut.spi_mosi.value = message >> bit & 1
         await Timer(half_ns, unit="ns")
         dut.spi_sclk.value = 1
@@ -57,10 +71,10 @@ async def send_bits(dut, message, half_ns):
         dut.spi_sclk.value = 0
 
 
-async def send(dut, message, half_ns=83):
+async def send(dut, message, half_ns=83, bits=16):
     """Send one whole message. 83 ns is on purpose not in step with the 20 ns clock."""
     dut.spi_cs_n.value = 0
-    await send_bits(dut, message, half_ns)
+    await send_bits(dut, message, half_ns, bits)
     await Timer(half_ns, unit="ns")
     dut.spi_cs_n.value = 1
     await Timer(half_ns, unit="ns")
@@ -153,11 +167,14 @@ async def bits_are_ignored_when_not_selected(dut):
     await send(dut, 0x3C01)
     await send_bits(dut, 0xFFFF, half_ns=83)  # cs_n stays high
     await wait_cycles(dut, 4)
+    await send(dut, make_message(5, 1, 2, 1))  # the stray bits must not count here
     await pulse_load(dut)
 
     expected = [OFF] * 16
     expected[3] = (48, 0, 1)
+    expected[5] = (1, 2, 1)
     assert read_outputs(dut) == expected
+    assert dut.spi_error.value == 0
 
 
 @cocotb.test()

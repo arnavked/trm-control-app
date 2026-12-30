@@ -148,10 +148,10 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - **Done when:** a test that checks every clock cycle proves this, including mode changes at random times and a reset in the middle
 
 ### B3. Protection
-- [ ] Give the controller one 8-bit temperature input per module, in whole °C
-- [ ] Switch a module off at 85 °C or hotter, and keep it off until reset
-- [ ] Ignore messages that are not exactly 16 bits long, and raise an error signal
-- [ ] After reset, everything is off
+- [x] Give the controller one 8-bit temperature input per module, in whole °C
+- [x] Switch a module off at 85 °C or hotter, and keep it off until reset
+- [x] Ignore messages that are not exactly 16 bits long, and raise an error signal
+- [x] After reset, everything is off
 - **Done when:** a hot module turns off while the other 15 keep working, and a bad message changes nothing
 - **Swap example files with Person A now**
 
