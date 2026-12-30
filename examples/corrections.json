@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {"id": 0, "phase_offset": 0, "atten_offset": 0},
+    {"id": 1, "phase_offset": 0, "atten_offset": 0},
+    {"id": 2, "phase_offset": 0, "atten_offset": 0},
+    {"id": 3, "phase_offset": 0, "atten_offset": 0},
+    {"id": 4, "phase_offset": 0, "atten_offset": 0},
+    {"id": 5, "phase_offset": 0, "atten_offset": 0},
+    {"id": 6, "phase_offset": 0, "atten_offset": 0},
+    {"id": 7, "phase_offset": 0, "atten_offset": 0},
+    {"id": 8, "phase_offset": 0, "atten_offset": 0},
+    {"id": 9, "phase_offset": 0, "atten_offset": 0},
+    {"id": 10, "phase_offset": 0, "atten_offset": 0},
+    {"id": 11, "phase_offset": 0, "atten_offset": 0},
+    {"id": 12, "phase_offset": 0, "atten_offset": 0},
+    {"id": 13, "phase_offset": 0, "atten_offset": 0},
+    {"id": 14, "phase_offset": 0, "atten_offset": 0},
+    {"id": 15, "phase_offset": 0, "atten_offset": 0}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "seed": 1,
+  "targets": [{"range_m": 1500, "angle_deg": 30, "snr_db": 20}],
+  "modules": [
+    {"id": 0, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 1, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 2, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 3, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 4, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 5, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 6, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 7, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 8, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 9, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 10, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 11, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 12, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 13, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 14, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false},
+    {"id": 15, "temp_c": 45, "phase_error_deg": 0, "gain_error_db": 0, "dead": false}
+  ]
+}

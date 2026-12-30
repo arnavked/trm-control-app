@@ -1,0 +1,85 @@
+# trm-control-app
+
+The controller and web dashboard for a virtual X-band phased-array radar. A Verilog controller safely sets 16 transmit/receive (TR) modules, and a web app lets you steer the beam, break modules and calibrate them.
+
+This is one half of a two-person project. The other half, `trm-engine`, contains the radar and circuit models. Both will be merged into `trm-platform`. Until then, this app uses a simple fake engine.
+
+> **Simulation only.** No hardware was built or measured.
+
+## Status
+
+| Phase | Work | Done |
+|---|---|---|
+| B0 | Setup | ☐ |
+| B1 | Basic Verilog controller | ☐ |
+| B2 | Safe transmit/receive switching | ☐ |
+| B3 | Protection | ☐ |
+| B4 | Full testing | ☐ |
+| B5 | Python bridge | ☐ |
+| B6 | Backend | ☐ |
+| B7 | Dashboard and release | ☐ |
+
+## Main numbers
+
+16 modules · 16-bit SPI messages · 50 MHz clock · 200 ns safety gap · shutdown at 85 °C
+
+## Install and test
+
+Needs Python 3.12, Verilator 5.036 or newer, Yosys, GTKWave and, from phase B7, Node.js. On Windows, use WSL2 with Ubuntu 24.04 and run everything below inside Ubuntu.
+
+**1. Install the tools.**
+
+```
+sudo apt update
+sudo apt install -y git help2man perl python3-venv python3-dev make autoconf g++ flex bison ccache libfl2 libfl-dev zlib1g-dev yosys gtkwave
+```
+
+**2. Build Verilator.** Ubuntu 24.04 only offers version 5.020, which is too old for cocotb 2.1.
+
+```
+git clone --depth 1 --branch v5.054 https://github.com/verilator/verilator ~/tools/verilator
+cd ~/tools/verilator
+autoconf
+./configure --prefix="$HOME/.local"
+make -j4
+make install
+```
+
+Close Ubuntu and open it again, then check that `verilator --version` says 5.054.
+
+**3. Install this project and run its tests**, from inside this repo's folder.
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+## Run the app
+
+This works once phase B7 is finished. Use two terminals.
+
+```
+uvicorn backend.main:app --reload
+```
+
+```
+cd dashboard
+npm install
+npm run dev
+```
+
+## Tools
+
+Verilog, Verilator, cocotb, GTKWave, Yosys, Python, FastAPI, React, Plotly
+
+## Files to read
+
+- `CONTEXT.md`: the full idea, plan and phases
+- `CONTRACT.md`: the data formats shared with `trm-engine`
+- `CLAUDE.md`: instructions for Claude Code
+
+## Licence
+
+MIT

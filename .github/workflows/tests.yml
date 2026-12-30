@@ -1,0 +1,53 @@
+name: Tests
+
+on: push
+
+permissions:
+  contents: read
+
+env:
+  VERILATOR_VERSION: v5.054 # keep the same as in README.md
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install tools from Ubuntu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git help2man perl make autoconf g++ flex bison ccache libfl2 libfl-dev zlib1g-dev
+
+      # Building Verilator is slow, so the finished build is saved and reused.
+      - name: Look for a saved Verilator build
+        id: verilator
+        uses: actions/cache@v6
+        with:
+          path: ~/verilator
+          key: verilator-ubuntu-24.04-${{ env.VERILATOR_VERSION }}
+
+      - name: Build Verilator
+        if: steps.verilator.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$VERILATOR_VERSION" https://github.com/verilator/verilator "$RUNNER_TEMP/verilator"
+          cd "$RUNNER_TEMP/verilator"
+          autoconf
+          ./configure --prefix="$HOME/verilator"
+          make -j"$(nproc)"
+          make install
+
+      - name: Install the project
+        run: |
+          echo "$HOME/verilator/bin" >> "$GITHUB_PATH"
+          pip install -e ".[dev]"
+
+      - name: Run the tests
+        run: |
+          verilator --version
+          pytest
