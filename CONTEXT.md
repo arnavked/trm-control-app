@@ -169,9 +169,9 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - **Done when:** B's `apply()` check values in contract section 5 pass, using the real Verilog
 
 ### B6. Backend
-- [ ] Write `fake_engine.py` with `steer()`, `simulate()` and `calibrate()`. `steer()` uses the real contract formula. `simulate()` returns a simple bump at the beam angle, the scene's targets if they are within 5° of it, and the simple status rule. `calibrate()` returns corrections that cancel the scene's phase errors.
-- [ ] Put every engine call in `engine_adapter.py`
-- [ ] Build these routes:
+- [x] Write `fake_engine.py` with `steer()`, `simulate()` and `calibrate()`. `steer()` uses the real contract formula. `simulate()` returns a simple bump at the beam angle, the scene's targets if they are within 5° of it, and the simple status rule. `calibrate()` returns corrections that cancel the scene's phase errors.
+- [x] Put every engine call in `engine_adapter.py`
+- [x] Build these routes:
 
 | Route | What it does |
 |---|---|
@@ -182,8 +182,8 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 | `POST /api/calibrate` | Calculate corrections and use them |
 | `POST /api/reset` | Back to the default scene, 0°, `rx`, no corrections |
 
-- [ ] Every change runs the full chain from contract section 4 and returns the new state
-- [ ] Turn `ValueError` into a clear 422 response
+- [x] Every change runs the full chain from contract section 4 and returns the new state
+- [x] Turn `ValueError` into a clear 422 response
 - **Done when:** all routes are tested with the fake engine and the real `apply()`
 
 ### B7. Dashboard and release

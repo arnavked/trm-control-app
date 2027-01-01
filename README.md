@@ -16,7 +16,7 @@ This is one half of a two-person project. The other half, `trm-engine`, contains
 | B3 | Protection | ☑ |
 | B4 | Full testing | ☑ |
 | B5 | Python bridge | ☑ |
-| B6 | Backend | ☐ |
+| B6 | Backend | ☑ |
 | B7 | Dashboard and release | ☐ |
 
 ## Main numbers
@@ -74,11 +74,17 @@ The numbers are hexadecimal, with one bit per module: `0009` means modules 0 and
 
 ## Run the app
 
-This works once phase B7 is finished. Use two terminals.
+The backend works now. Run these from inside this repo's folder, in Ubuntu:
 
 ```
+source .venv/bin/activate
+make -C sim
 uvicorn backend.main:app --reload
 ```
+
+Then open http://localhost:8000/docs in a browser to see and try every route. For now the beam comes from a simple fake engine, so it is a made-up shape and not a radar result. The controller part is the real Verilog.
+
+The dashboard comes with phase B7. It will run in a second terminal:
 
 ```
 cd dashboard
