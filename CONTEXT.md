@@ -187,11 +187,11 @@ Finish and commit one phase before starting the next. Tick the boxes as you go.
 - **Done when:** all routes are tested with the fake engine and the real `apply()`
 
 ### B7. Dashboard and release
-- [ ] Beam plot (Plotly), with the beam before calibration shown as a faint line
-- [ ] Target display showing range and angle
-- [ ] Grid of 16 modules showing: ok, drift, dead, or off because it is hot. Use text or icons as well as colour.
-- [ ] Angle control, "Kill module", "Heat module" and "Calibrate" buttons, and Reset
-- [ ] Show clearly when the app is using the fake engine
+- [x] Beam plot (Plotly), with the beam before calibration shown as a faint line
+- [x] Target display showing range and angle
+- [x] Grid of 16 modules showing: ok, drift, dead, or off because it is hot. Use text or icons as well as colour.
+- [x] Angle control, "Kill module", "Heat module" and "Calibrate" buttons, and Reset
+- [x] Show clearly when the app is using the fake engine
 - [ ] Finish the README and tag `v1.0`
 - **Done when:** the full demo works with the fake engine, and a new person can run it from the README alone
 

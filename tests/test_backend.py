@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
+import record_dashboard_state
 from fastapi.testclient import TestClient
 
 from backend import engine_adapter, main
@@ -249,3 +250,16 @@ def test_an_engine_fault_is_not_blamed_on_the_user(client, monkeypatch):
     response = client.get("/api/state")
     assert response.status_code == 500
     assert "simulate() broke the contract" in response.json()["detail"]
+
+
+# --- The dashboard ---
+
+
+def test_saved_answer_for_the_dashboard_tests_is_up_to_date():
+    saved = json.loads(record_dashboard_state.FILE.read_text())
+    now = record_dashboard_state.demo_state()
+    # Another computer may round the last decimals of the beam differently.
+    for state in (saved, now):
+        state["result"]["pattern_db"] = [round(db, 6) for db in state["result"]["pattern_db"]]
+        state["pattern_before_db"] = [round(db, 6) for db in state["pattern_before_db"]]
+    assert now == saved
